@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: manga-ai-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.3-astra
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-2.6-flare

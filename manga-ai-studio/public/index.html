@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101018">
+  <title>Manga AI Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">漫</span><div><b>MANGA AI</b><small>CREATIVE STUDIO</small></div></div>
+      <div class="side-label">TON ATELIER</div>
+      <button class="nav active" data-agent="writer"><span>✍️</span> Scénariste IA</button>
+      <button class="nav" data-agent="character"><span>👤</span> Personnages IA</button>
+      <button class="nav" data-agent="world"><span>🌌</span> Univers IA</button>
+      <button class="nav" data-agent="artist"><span>🎨</span> Direction artistique</button>
+      <button class="nav" data-agent="editor"><span>📚</span> Éditeur IA</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Studio prêt à travailler</span>
+        <small>Les réponses IA nécessitent un serveur configuré.</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">ESPACE DE CRÉATION</span><h1>Donne vie à ton manga.</h1></div>
+        <div class="top-tag">✦ TON IMAGINATION, TON UNIVERS</div>
+      </header>
+
+      <section class="workspace">
+        <div class="intro-card">
+          <div class="intro-copy">
+            <span class="pill">STUDIO MULTI-AGENTS</span>
+            <h2 id="agentTitle">Ton scénariste personnel.</h2>
+            <p id="agentDescription">Construis une histoire originale, développe tes idées et prépare les grands arcs de ton manga.</p>
+          </div>
+          <div class="ink-art" aria-hidden="true"><span>漫</span><i>STORY<br>BEGINS</i></div>
+        </div>
+
+        <div class="project-row">
+          <label for="projectName">NOM DU PROJET</label>
+          <input id="projectName" type="text" placeholder="Ex. Les Chroniques de l'Aube">
+          <button id="saveProject" class="secondary">Sauvegarder</button>
+        </div>
+
+        <section class="chat-card">
+          <div class="chat-head"><div><span class="live-dot"></span><b id="chatAgentName">Scénariste IA</b></div><button id="clearChat" class="text-button">Nouvelle discussion ↻</button></div>
+          <div id="messages" class="messages">
+            <div class="message assistant"><div class="avatar">漫</div><div class="bubble"><b>Bienvenue dans Manga AI Studio !</b><p>Présente-moi ton idée, même si elle est encore vague. Nous allons construire ton manga étape par étape.</p></div></div>
+          </div>
+          <div class="suggestions">
+            <button class="suggestion">Imagine le concept de mon manga</button>
+            <button class="suggestion">Aide-moi à créer le héros</button>
+            <button class="suggestion">Propose un premier chapitre</button>
+          </div>
+          <form id="chatForm" class="composer">
+            <textarea id="userInput" rows="2" placeholder="Écris ton idée ici..." required></textarea>
+            <button id="sendButton" type="submit" aria-label="Envoyer">➤</button>
+          </form>
+          <div class="disclaimer">L'IA est un assistant créatif : relis et personnalise ses propositions.</div>
+        </section>
+      </section>
+
+      <section class="illustration-card" id="illustrationStudio">
+        <div class="illustration-heading">
+          <div><span class="eyebrow">ATELIER VISUEL</span><h2>Le dessinateur IA.</h2>
+          <p>Transforme une description en illustration originale de manga.</p></div>
+          <div class="illustration-symbol">✦</div>
+        </div>
+        <form id="imageForm">
+          <label for="imagePrompt">DESCRIPTION DE L'ILLUSTRATION</label>
+          <textarea id="imagePrompt" rows="4" maxlength="4000" placeholder="Ex. Une jeune exploratrice devant une immense cité japonaise fantastique, sous la pluie, vue cinématographique..." required></textarea>
+          <div class="image-controls">
+            <label>FORMAT
+              <select id="imageSize">
+                <option value="1024x1536">Portrait — page manga</option>
+                <option value="1024x1024">Carré — personnage</option>
+                <option value="1536x1024">Paysage — décor</option>
+              </select>
+            </label>
+            <label>QUALITÉ
+              <select id="imageQuality">
+                <option value="medium">Standard</option>
+                <option value="low">Brouillon rapide</option>
+                <option value="high">Élevée</option>
+              </select>
+            </label>
+            <button id="generateImage" type="submit">✦ Générer l'illustration</button>
+          </div>
+        </form>
+        <div id="imageStatus" class="image-status" aria-live="polite">Ton illustration apparaîtra ici.</div>
+        <div id="imageResult" class="image-result" hidden>
+          <img id="generatedImage" alt="Illustration de manga générée par IA">
+          <a id="downloadImage" class="secondary" download="illustration-manga.png">Télécharger l'illustration ↓</a>
+        </div>
+        <p class="image-note">La génération utilise une API qui peut être payante. Vérifie les tarifs avant utilisation. Ne place jamais ta clé API dans les fichiers du navigateur.</p>
+      </section>
+
+      <section class="comic-studio" id="comicStudio">
+        <div class="comic-heading">
+          <div><span class="eyebrow">CONSTRUCTION DU CHAPITRE</span><h2>Atelier de planches manga.</h2>
+          <p>Prépare tes personnages, compose les cases et assemble une page à imprimer.</p></div>
+          <button id="exportComic" class="secondary">Exporter / Imprimer PDF ↗</button>
+        </div>
+
+
+        <div class="chapter-generator">
+          <div class="generator-copy">
+            <span class="eyebrow">NOUVEAU · MANGA CREATOR PRO</span>
+            <h3>Créer un chapitre à partir d'une idée</h3>
+            <p>Décris ton idée : le scénariste prépare le titre, le résumé, le personnage principal et le découpage des cases.</p>
+          </div>
+          <form id="chapterForm" class="chapter-form">
+            <label for="chapterIdea">TON IDÉE DE DÉPART</label>
+            <textarea id="chapterIdea" rows="4" maxlength="5000" required placeholder="Ex. : Dans une ville où les souvenirs sont conservés dans des lanternes, une jeune apprentie découvre une lumière inconnue..."></textarea>
+            <div class="generator-fields">
+              <div><label for="chapterGenre">GENRE</label>
+                <select id="chapterGenre"><option>Aventure</option><option>Fantaisie</option><option>Science-fiction</option><option>Mystère</option><option>Comédie</option><option>Tranche de vie</option></select>
+              </div>
+              <div><label for="chapterTone">AMBIANCE</label>
+                <select id="chapterTone"><option>Émouvant</option><option>Drôle</option><option>Épique</option><option>Poétique</option><option>Intrigante</option><option>Optimiste</option></select>
+              </div>
+              <div><label for="chapterPanelCount">NOMBRE DE CASES</label>
+                <select id="chapterPanelCount"><option value="2">2 cases</option><option value="3" selected>3 cases</option><option value="4">4 cases</option><option value="6">6 cases</option></select>
+              </div>
+            </div>
+            <button id="createChapter" type="submit">✦ Générer le chapitre</button>
+            <div id="chapterStatus" class="chapter-status" aria-live="polite">Ton idée sera transformée en storyboard modifiable.</div>
+          </form>
+        </div>
+
+        <div class="comic-grid">
+          <div class="comic-settings">
+            <label for="comicTitle">TITRE DU CHAPITRE</label>
+            <input id="comicTitle" type="text" placeholder="Chapitre 1 — Le commencement">
+            <label for="characterGuide">FICHE DU PERSONNAGE PRINCIPAL</label>
+            <textarea id="characterGuide" rows="5" placeholder="Décris précisément son apparence : cheveux, vêtements, âge adulte/jeunesse, accessoires, signes distinctifs..."></textarea>
+            <p class="field-hint">Cette description sera ajoutée aux demandes d'illustration pour aider à garder le même personnage d'une case à l'autre.</p>
+            <label for="panelCount">NOMBRE DE CASES</label>
+            <select id="panelCount">
+              <option value="2">2 cases</option>
+              <option value="3" selected>3 cases</option>
+              <option value="4">4 cases</option>
+              <option value="6">6 cases</option>
+            </select>
+            <button id="buildPanels" class="secondary full-width">Créer la mise en page</button>
+          </div>
+          <div class="comic-page-wrap">
+            <div class="comic-page" id="comicPage">
+              <div class="comic-page-title" id="comicPageTitle">MON MANGA — CHAPITRE 1</div>
+              <div class="comic-panels" id="comicPanels">
+                <article class="comic-panel">
+                  <div class="panel-art-placeholder">CASE 1<br><small>Ajoute une description puis génère l'illustration.</small></div>
+                  <div class="speech-bubble">Que va-t-il se passer ?</div>
+                </article>
+                <article class="comic-panel">
+                  <div class="panel-art-placeholder">CASE 2<br><small>Ton histoire prend forme ici.</small></div>
+                  <div class="speech-bubble">Tout commence maintenant.</div>
+                </article>
+                <article class="comic-panel">
+                  <div class="panel-art-placeholder">CASE 3<br><small>Construis la suite de la scène.</small></div>
+                  <div class="speech-bubble">À suivre...</div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="comic-note">Astuce : la cohérence visuelle n'est pas garantie automatiquement. Réutilise la même fiche de personnage et ajuste les illustrations si nécessaire. L'export PDF utilise la fonction Imprimer de ton navigateur.</p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
